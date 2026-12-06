@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { ShieldCheck, Lock, Volume2, Check, Users, UserCheck, ArrowRight, Info } from 'lucide-react';
 
 export const Screen04Consent = () => {
-  const { consent, setConsent, navigateTo, speakText, t, language } = useApp();
+  const { consent, setConsent, navigateTo, speakText, voiceCommandEnabled, t, language } = useApp();
   const [showDetails, setShowDetails] = useState(false);
 
   const toggleFamily = () => {
@@ -46,14 +46,16 @@ export const Screen04Consent = () => {
         </p>
 
         {/* Spoken Explanation Button */}
-        <button
-          onClick={handleAudioExplainer}
-          className="btn-listen"
-          style={{ marginTop: '12px', display: 'inline-flex' }}
-        >
-          <Volume2 size={16} />
-          <span>{t.screen04.audioExplainer}</span>
-        </button>
+        {voiceCommandEnabled && (
+          <button
+            onClick={handleAudioExplainer}
+            className="btn-listen"
+            style={{ marginTop: '12px', display: 'inline-flex' }}
+          >
+            <Volume2 size={16} />
+            <span>{t.screen04.audioExplainer}</span>
+          </button>
+        )}
       </div>
 
       {/* Section 1: Essential App Consent */}

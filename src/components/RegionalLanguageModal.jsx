@@ -9,7 +9,8 @@ export const RegionalLanguageModal = () => {
     setIsLangModalOpen, 
     language, 
     changeLanguage, 
-    availableLanguages 
+    availableLanguages,
+    voiceCommandEnabled
   } = useApp();
 
   if (!isLangModalOpen) return null;
@@ -144,32 +145,36 @@ export const RegionalLanguageModal = () => {
                   </div>
                 </div>
 
-                <button
-                  onClick={(e) => handlePreviewAudio(e, langItem)}
-                  className="btn-listen"
-                  style={{
-                    padding: '6px 12px',
-                    fontSize: '12px',
-                    minHeight: '34px',
-                    background: isSelected ? 'var(--primary-blue)' : 'var(--powder-blue)',
-                    color: isSelected ? 'white' : 'var(--deep-navy)'
-                  }}
-                  title="बोलकर सुनें (Hear voice preview)"
-                >
-                  <Volume2 size={14} />
-                  <span>{langItem.code === 'en' ? 'Listen' : 'सुनें'}</span>
-                </button>
+                {voiceCommandEnabled && (
+                  <button
+                    onClick={(e) => handlePreviewAudio(e, langItem)}
+                    className="btn-listen"
+                    style={{
+                      padding: '6px 12px',
+                      fontSize: '12px',
+                      minHeight: '34px',
+                      background: isSelected ? 'var(--primary-blue)' : 'var(--powder-blue)',
+                      color: isSelected ? 'white' : 'var(--deep-navy)'
+                    }}
+                    title="बोलकर सुनें (Hear voice preview)"
+                  >
+                    <Volume2 size={14} />
+                    <span>{langItem.code === 'en' ? 'Listen' : 'सुनें'}</span>
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
 
         {/* Footer tip */}
-        <div style={{ marginTop: '16px', padding: '10px 14px', borderRadius: 'var(--radius-sm)', background: 'rgba(65, 111, 152, 0.08)', fontSize: '12px', color: 'var(--deep-navy)', textAlign: 'center' }}>
-          {language === 'en' 
-            ? '💡 Voice Guidance: Mamta will respond in your chosen dialect and language.' 
-            : '💡 आवाज़-आधारित सुविधा: ममता आपके चुने हुए क्षेत्रीय उच्चारण व सरल बोली में उत्तर देगी।'}
-        </div>
+        {voiceCommandEnabled && (
+          <div style={{ marginTop: '16px', padding: '10px 14px', borderRadius: 'var(--radius-sm)', background: 'rgba(65, 111, 152, 0.08)', fontSize: '12px', color: 'var(--deep-navy)', textAlign: 'center' }}>
+            {language === 'en' 
+              ? '💡 Voice Guidance: Mamta will respond in your chosen dialect and language.' 
+              : '💡 आवाज़-आधारित सुविधा: ममता आपके चुने हुए क्षेत्रीय उच्चारण व सरल बोली में उत्तर देगी।'}
+          </div>
+        )}
       </div>
     </div>
   );

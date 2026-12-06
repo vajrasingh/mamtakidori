@@ -4,7 +4,7 @@ import { Volume2, CheckCircle2, ArrowRight, Globe } from 'lucide-react';
 import { speechService } from '../services/speechService';
 
 export const Screen02Language = () => {
-  const { language, setLanguage, navigateTo, availableLanguages, t } = useApp();
+  const { language, setLanguage, navigateTo, availableLanguages, voiceCommandEnabled, t } = useApp();
   const [selectedLang, setSelectedLang] = useState(language);
 
   const handlePreview = (e, langCode, sampleText) => {
@@ -15,7 +15,7 @@ export const Screen02Language = () => {
   const handleSelect = (langCode) => {
     setSelectedLang(langCode);
     setLanguage(langCode);
-    document.body.className = `lang-${langCode}`;
+    document.body.className = `lang-${langCode} notranslate`;
   };
 
   const handleContinue = () => {
@@ -100,20 +100,22 @@ export const Screen02Language = () => {
                 </div>
               </div>
 
-              <button
-                onClick={(e) => handlePreview(e, langItem.code, langItem.preview)}
-                className="btn-listen"
-                style={{
-                  padding: '6px 12px',
-                  fontSize: '12px',
-                  minHeight: '34px',
-                  background: isSelected ? 'var(--primary-blue)' : 'var(--powder-blue)',
-                  color: isSelected ? 'white' : 'var(--deep-navy)'
-                }}
-              >
-                <Volume2 size={14} />
-                <span>{langItem.code === 'en' ? 'Listen' : 'सुनें'}</span>
-              </button>
+              {voiceCommandEnabled && (
+                <button
+                  onClick={(e) => handlePreview(e, langItem.code, langItem.preview)}
+                  className="btn-listen"
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    minHeight: '34px',
+                    background: isSelected ? 'var(--primary-blue)' : 'var(--powder-blue)',
+                    color: isSelected ? 'white' : 'var(--deep-navy)'
+                  }}
+                >
+                  <Volume2 size={14} />
+                  <span>{langItem.code === 'en' ? 'Listen' : 'सुनें'}</span>
+                </button>
+              )}
             </div>
           );
         })}

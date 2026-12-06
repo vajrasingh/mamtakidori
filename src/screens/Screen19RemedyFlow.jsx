@@ -9,14 +9,15 @@ import {
   MicOff, 
   X, 
   Send, 
-  ArrowLeft,
+  Sparkles,
   RefreshCw,
   CheckCircle2,
-  AlertTriangle
+  AlertTriangle,
+  ArrowRight
 } from 'lucide-react';
 
 export const Screen19RemedyFlow = () => {
-  const { navigateTo, language, speakText, stopAudio, isSpeaking } = useApp();
+  const { navigateTo, language, speakText, stopAudio, isSpeaking, voiceCommandEnabled } = useApp();
 
   // Clean, minimal remedy dataset with short, punchy guidance
   const remedies = [
@@ -213,37 +214,14 @@ export const Screen19RemedyFlow = () => {
   return (
     <div className="screen-fade-in" style={{ padding: '16px 18px 36px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
       
-      {/* 1. Sleek Minimal Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <button
-          onClick={() => navigateTo(6)}
-          style={{
-            background: 'var(--powder-blue)',
-            border: 'none',
-            borderRadius: '50%',
-            width: '38px',
-            height: '38px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            color: 'var(--deep-navy)'
-          }}
-          title="पीछे जाएं"
-        >
-          <ArrowLeft size={18} />
-        </button>
-
-        <div style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--deep-navy)', margin: 0 }}>
-            {language === 'en' ? 'Remedy Verification' : 'घरेलू नुस्खा जांच'}
-          </h2>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-            {language === 'en' ? 'Mother & Daughter-in-Law AI Check' : 'सास-बहू व ममता एआई'}
-          </span>
-        </div>
-
-        <div style={{ width: '38px' }} />
+      {/* 1. Consistent Left-Aligned Header (TopHeader provides the Back button) */}
+      <div style={{ textAlign: 'left' }}>
+        <h1 className="rural-heading">
+          {language === 'en' ? 'Remedy Verification' : 'घरेलू नुस्खा जांच'}
+        </h1>
+        <p className="rural-body" style={{ fontSize: '16.5px', marginTop: '2px' }}>
+          {language === 'en' ? 'Mother & Daughter-in-Law AI Check' : 'सास-बहू व ममता एआई सत्यापन'}
+        </p>
       </div>
 
       {/* 2. Attractive Borderless Hero Illustration Card */}
@@ -342,29 +320,31 @@ export const Screen19RemedyFlow = () => {
             {language === 'en' ? currentRemedy.adviceEn : currentRemedy.adviceHi}
           </p>
 
-          {/* Loudspeaker Button */}
-          <button
-            onClick={handleListenTogether}
-            style={{
-              width: '100%',
-              minHeight: '46px',
-              borderRadius: '22px',
-              background: isPlayingAudio ? 'var(--warm-rose)' : 'var(--primary-blue)',
-              color: 'white',
-              border: 'none',
-              fontSize: '14px',
-              fontWeight: 800,
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              boxShadow: '0 4px 12px rgba(65, 111, 152, 0.2)'
-            }}
-          >
-            {isPlayingAudio ? <VolumeX size={17} /> : <Volume2 size={17} />}
-            <span>{isPlayingAudio ? (language === 'en' ? 'Stop Speaking' : 'आवाज़ रोकें') : (language === 'en' ? '🔊 Listen Together (Mamta AI)' : '🔊 सास-बहू मिलकर सुनें')}</span>
-          </button>
+          {/* Loudspeaker Button (only when voice command is enabled) */}
+          {voiceCommandEnabled && (
+            <button
+              onClick={handleListenTogether}
+              style={{
+                width: '100%',
+                minHeight: '46px',
+                borderRadius: '22px',
+                background: isPlayingAudio ? 'var(--warm-rose)' : 'var(--primary-blue)',
+                color: 'white',
+                border: 'none',
+                fontSize: '14px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                boxShadow: '0 4px 12px rgba(65, 111, 152, 0.2)'
+              }}
+            >
+              {isPlayingAudio ? <VolumeX size={17} /> : <Volume2 size={17} />}
+              <span>{isPlayingAudio ? (language === 'en' ? 'Stop Speaking' : 'आवाज़ रोकें') : (language === 'en' ? '🔊 Listen Together (Mamta AI)' : '🔊 सास-बहू मिलकर सुनें')}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -408,6 +388,31 @@ export const Screen19RemedyFlow = () => {
         })}
       </div>
 
+      {/* 3b. CTA Button: Ask Mamta AI if the user's remedy is not listed */}
+      <button
+        type="button"
+        onClick={() => navigateTo(7)}
+        className="btn-primary"
+        style={{
+          minHeight: '56px',
+          borderRadius: '20px',
+          fontSize: '17px',
+          background: 'linear-gradient(135deg, var(--primary-blue) 0%, var(--warm-rose-dark) 100%)',
+          justifyContent: 'space-between',
+          padding: '12px 18px'
+        }}
+      >
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+          <Sparkles size={20} color="#FFE4EE" />
+          <span>
+            {language === 'en'
+              ? 'Not in the list? Ask Mamta AI'
+              : 'आपका नुस्खा नहीं है? ममता AI से पूछें'}
+          </span>
+        </span>
+        <ArrowRight size={20} />
+      </button>
+
       {/* 4. Minimal Scan & Speak Actions */}
       <div style={{ display: 'flex', gap: '8px' }}>
         <button
@@ -433,28 +438,30 @@ export const Screen19RemedyFlow = () => {
           <span>{isCameraActive ? (language === 'en' ? 'Close Camera' : 'कैमरा बंद') : (language === 'en' ? '📷 Scan Photo' : '📷 फोटो स्कैन')}</span>
         </button>
 
-        <button
-          onClick={toggleMic}
-          style={{
-            flex: 1,
-            minHeight: '44px',
-            borderRadius: '16px',
-            background: isListeningMic ? 'rgba(185, 76, 85, 0.15)' : 'white',
-            color: isListeningMic ? 'var(--color-error)' : 'var(--deep-navy)',
-            border: 'none',
-            boxShadow: '0 4px 12px rgba(65, 111, 152, 0.08)',
-            fontSize: '12.5px',
-            fontWeight: 700,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px'
-          }}
-        >
-          {isListeningMic ? <MicOff size={15} /> : <Mic size={15} color="var(--primary-blue)" />}
-          <span>{isListeningMic ? (language === 'en' ? 'Listening...' : 'सुन रहे हैं...') : (language === 'en' ? '🎙️ Ask by Voice' : '🎙️ बोलकर पूछें')}</span>
-        </button>
+        {voiceCommandEnabled && (
+          <button
+            onClick={toggleMic}
+            style={{
+              flex: 1,
+              minHeight: '44px',
+              borderRadius: '16px',
+              background: isListeningMic ? 'rgba(185, 76, 85, 0.15)' : 'white',
+              color: isListeningMic ? 'var(--color-error)' : 'var(--deep-navy)',
+              border: 'none',
+              boxShadow: '0 4px 12px rgba(65, 111, 152, 0.08)',
+              fontSize: '12.5px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px'
+            }}
+          >
+            {isListeningMic ? <MicOff size={15} /> : <Mic size={15} color="var(--primary-blue)" />}
+            <span>{isListeningMic ? (language === 'en' ? 'Listening...' : 'सुन रहे हैं...') : (language === 'en' ? '🎙️ Ask by Voice' : '🎙️ बोलकर पूछें')}</span>
+          </button>
+        )}
       </div>
 
       {/* Live Camera Viewfinder */}
@@ -590,27 +597,29 @@ export const Screen19RemedyFlow = () => {
               "{language === 'en' ? (currentRemedy.ashaNoteEn || currentRemedy.adviceEn) : currentRemedy.ashaNoteHi}"
             </p>
 
-            <button
-              onClick={handleListenAsha}
-              style={{
-                width: '100%',
-                minHeight: '36px',
-                borderRadius: '14px',
-                background: isPlayingAsha ? 'var(--warm-rose)' : 'var(--color-success)',
-                color: 'white',
-                border: 'none',
-                fontSize: '12px',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '5px'
-              }}
-            >
-              {isPlayingAsha ? <VolumeX size={14} /> : <Volume2 size={14} />}
-              <span>{isPlayingAsha ? (language === 'en' ? 'Stop Speaking' : 'रोकें') : (language === 'en' ? "🔊 Listen to Sunita Didi" : 'सुनीता दीदी की आवाज़ सुनें')}</span>
-            </button>
+            {voiceCommandEnabled && (
+              <button
+                onClick={handleListenAsha}
+                style={{
+                  width: '100%',
+                  minHeight: '36px',
+                  borderRadius: '14px',
+                  background: isPlayingAsha ? 'var(--warm-rose)' : 'var(--color-success)',
+                  color: 'white',
+                  border: 'none',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px'
+                }}
+              >
+                {isPlayingAsha ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                <span>{isPlayingAsha ? (language === 'en' ? 'Stop Speaking' : 'रोकें') : (language === 'en' ? "🔊 Listen to Sunita Didi" : 'सुनीता दीदी की आवाज़ सुनें')}</span>
+              </button>
+            )}
           </div>
         )}
       </div>

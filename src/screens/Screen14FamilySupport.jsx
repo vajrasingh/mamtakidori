@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { Heart, Volume2, Shield, Utensils, Sparkles, CheckCircle2, ChevronRight, HelpCircle, Moon } from 'lucide-react';
 
 export const Screen14FamilySupport = () => {
-  const { speakText, t, language, navigateTo } = useApp();
+  const { speakText, voiceCommandEnabled, t, language, navigateTo } = useApp();
   const [activeLesson, setActiveLesson] = useState(null);
 
   const lessons = [
@@ -96,48 +96,50 @@ export const Screen14FamilySupport = () => {
         />
       </div>
 
-      {/* Listen Together Hero Button */}
-      <div 
-        onClick={() => speakText(language === 'hi' 
-          ? "नमस्ते माताजी! गर्भावस्था में बहू और आने वाले बच्चे की देखभाल के लिए खान-पान, आराम और समय पर चेकअप सबसे महत्वपूर्ण है।" 
-          : "Welcome! Caring for your daughter-in-law with nutritious meals, rest, and regular checkups ensures a healthy baby."
-        )}
-        className="m-card m-card-blush"
-        style={{
-          padding: '16px',
-          marginBottom: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          cursor: 'pointer'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{
-            width: '44px',
-            height: '44px',
-            borderRadius: '50%',
-            background: 'var(--warm-rose)',
+      {/* Listen Together Hero Button (only when voice command is enabled) */}
+      {voiceCommandEnabled && (
+        <div 
+          onClick={() => speakText(language === 'hi' 
+            ? "नमस्ते माताजी! गर्भावस्था में बहू और आने वाले बच्चे की देखभाल के लिए खान-पान, आराम और समय पर चेकअप सबसे महत्वपूर्ण है।" 
+            : "Welcome! Caring for your daughter-in-law with nutritious meals, rest, and regular checkups ensures a healthy baby."
+          )}
+          className="m-card m-card-blush"
+          style={{
+            padding: '16px',
+            marginBottom: '16px',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            color: 'white'
-          }}>
-            <Volume2 size={22} />
-          </div>
-          <div>
-            <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--deep-navy)' }}>
-              {language === 'hi' ? 'सास-बहू मिलकर सुनें' : 'Listen Together with Mamta'}
+            justifyContent: 'space-between',
+            cursor: 'pointer'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: 'var(--warm-rose)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'white'
+            }}>
+              <Volume2 size={22} />
             </div>
-            <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-              {language === 'hi' ? 'ममता की विशेष स्वास्थ्य सलाह' : 'Special guidance for family'}
+            <div>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: 'var(--deep-navy)' }}>
+                {language === 'hi' ? 'सास-बहू मिलकर सुनें' : 'Listen Together with Mamta'}
+              </div>
+              <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
+                {language === 'hi' ? 'ममता की विशेष स्वास्थ्य सलाह' : 'Special guidance for family'}
+              </div>
             </div>
           </div>
+          <span className="btn-listen" style={{ padding: '6px 12px', fontSize: '13px' }}>
+            {t.app.listen}
+          </span>
         </div>
-        <span className="btn-listen" style={{ padding: '6px 12px', fontSize: '13px' }}>
-          {t.app.listen}
-        </span>
-      </div>
+      )}
 
       {/* Shared Educational Cards */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
@@ -173,14 +175,16 @@ export const Screen14FamilySupport = () => {
                   </h4>
                 </div>
 
-                <button
-                  onClick={() => handlePlayLesson(item)}
-                  className={`btn-listen ${isPlaying ? 'is-playing' : ''}`}
-                  style={{ padding: '5px 10px', fontSize: '12px' }}
-                >
-                  <Volume2 size={14} />
-                  <span>{isPlaying ? t.app.playing : t.app.listen}</span>
-                </button>
+                {voiceCommandEnabled && (
+                  <button
+                    onClick={() => handlePlayLesson(item)}
+                    className={`btn-listen ${isPlaying ? 'is-playing' : ''}`}
+                    style={{ padding: '5px 10px', fontSize: '12px' }}
+                  >
+                    <Volume2 size={14} />
+                    <span>{isPlaying ? t.app.playing : t.app.listen}</span>
+                  </button>
+                )}
               </div>
 
               <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.45, paddingLeft: '46px' }}>

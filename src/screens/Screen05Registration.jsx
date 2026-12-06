@@ -1,198 +1,264 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Mic, CheckCircle2, HeartHandshake, ArrowRight, UserCheck, Volume2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Heart,
+  Baby,
+  ShieldCheck,
+  CheckCircle2,
+  Volume2
+} from 'lucide-react';
 
 export const Screen05Registration = () => {
-  const { userProfile, setUserProfile, navigateTo, speakText, t, language } = useApp();
-  const [name, setName] = useState(userProfile.name);
-  const [selectedTrimester, setSelectedTrimester] = useState(1);
-  const [isAshaAssisted, setIsAshaAssisted] = useState(true);
+  const {
+    careStage,
+    setCareStage,
+    setUserProfile,
+    navigateTo,
+    speakText,
+    voiceCommandEnabled,
+    showFeedback,
+    language
+  } = useApp();
 
-  const trimesters = [
-    { id: 1, title: t.screen05.firstTrimester, weeks: '1-12 हफ्ते (Weeks)', icon: '🌱' },
-    { id: 2, title: t.screen05.secondTrimester, weeks: '13-27 हफ्ते (Weeks)', icon: '🌸' },
-    { id: 3, title: t.screen05.thirdTrimester, weeks: '28-40 हफ्ते (Weeks)', icon: '👶' }
+  const isEn = language === 'en';
+  const [selectedStage, setSelectedStage] = useState(careStage || 'pregnant');
+
+  const stageOptions = [
+    {
+      id: 'pregnant',
+      title: isEn ? 'I am Pregnant' : 'मैं गर्भवती हूँ',
+      subtitle: isEn ? 'Monthly care & checkups' : 'हर महीने की देखभाल व जांच',
+      image: '/assets/maternal_joy_hero.jpg',
+      imgBg: '#FCF8F1',
+      imgFit: 'cover',
+      imgPos: 'center center',
+      icon: Heart,
+      accent: 'var(--warm-rose-dark)',
+      accentBg: '#FFF3F7',
+      borderColor: 'rgba(240, 98, 146, 0.45)',
+      profileStage: isEn ? 'Week 12 (Trimester 1)' : '12वां सप्ताह (तिमाही 1)'
+    },
+    {
+      id: 'delivered',
+      title: isEn ? 'Recently Delivered' : 'हाल ही में प्रसव हुआ',
+      subtitle: isEn ? '0–1 Year • Mother & newborn care' : '0–1 वर्ष • नई माँ और नवजात देखभाल',
+      image: '/assets/mother_holding_newborn.jpg',
+      imgBg: '#FFFFFF',
+      imgFit: 'contain',
+      imgPos: 'center bottom',
+      icon: Baby,
+      accent: 'var(--primary-blue)',
+      accentBg: '#EFF7FF',
+      borderColor: 'rgba(37, 118, 200, 0.35)',
+      profileStage: isEn ? 'New Mother (0–1 Year Care)' : 'नई माँ (0–1 वर्ष देखभाल)'
+    },
+    {
+      id: 'childcare',
+      title: isEn ? 'Child-Care Support' : 'शिशु देखभाल सहायता',
+      subtitle: isEn ? '1–6 Years • Vaccines, food & growth' : '1–6 वर्ष • टीके, आहार व विकास',
+      image: '/assets/child_care_support.jpg',
+      imgBg: '#F6E8D5',
+      imgFit: 'cover',
+      imgPos: '46% 32%',
+      icon: ShieldCheck,
+      accent: 'var(--color-success)',
+      accentBg: '#E3FAEE',
+      borderColor: 'rgba(21, 153, 87, 0.35)',
+      profileStage: isEn ? 'Child Care (1–6 Years)' : 'शिशु देखभाल (1–6 वर्ष)'
+    }
   ];
 
-  const handleVoiceInputName = () => {
-    speakText(language === 'hi' ? "कृपया अपना नाम बोलें।" : "Please say your name.");
-    setTimeout(() => {
-      setName(language === 'hi' ? 'रानी देवी' : 'Rani Devi');
-    }, 2000);
+  const handleSelect = (option) => {
+    setSelectedStage(option.id);
+    if (voiceCommandEnabled) {
+      speakText(option.title);
+    }
   };
 
-  const handleComplete = () => {
+  const handleContinue = () => {
+    const chosen = stageOptions.find(o => o.id === selectedStage) || stageOptions[0];
+    setCareStage(chosen.id);
     setUserProfile(prev => ({
       ...prev,
-      name: name || (language === 'hi' ? 'रानी देवी' : 'Rani Devi'),
-      week: selectedTrimester === 1 ? 12 : selectedTrimester === 2 ? 20 : 32
+      stage: chosen.profileStage
     }));
-    navigateTo(6); // Go to Home Dashboard
+    showFeedback(
+      isEn ? `Saved: ${chosen.title}` : `सहेजा गया: ${chosen.title}`
+    );
+    navigateTo(6);
   };
 
   return (
-    <div className="screen-fade-in" style={{ padding: '20px 20px 32px', display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
-      {/* Top Header */}
-      <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-        <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--deep-navy)', marginBottom: '6px' }}>
-          {t.screen05.title}
-        </h2>
-        <p style={{ fontSize: '15px', color: 'var(--text-secondary)' }}>
-          {t.screen05.subtitle}
-        </p>
-
+    <div
+      className="screen-fade-in"
+      style={{
+        padding: '18px 20px 28px',
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100%'
+      }}
+    >
+      {/* Top Back Bar */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
         <button
-          onClick={() => speakText(language === 'hi' 
-            ? "अपना नाम लिखें या माइक दबाकर बोलें। इसके बाद अपनी गर्भावस्था का महीना चुनें।" 
-            : "Enter your name or tap the mic to speak. Then select your pregnancy month."
-          )}
-          className="btn-listen"
-          style={{ marginTop: '10px' }}
+          type="button"
+          onClick={() => navigateTo(20)}
+          style={{
+            background: 'var(--powder-blue)',
+            border: 'none',
+            borderRadius: '50%',
+            width: '46px',
+            height: '46px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: 'var(--deep-navy)',
+            cursor: 'pointer'
+          }}
+          aria-label={isEn ? 'Back' : 'पीछे'}
         >
-          <Volume2 size={16} />
-          <span>{t.screen05.audioPrompt}</span>
+          <ArrowLeft size={22} />
         </button>
-      </div>
 
-      {/* Name Input with Voice Dictation */}
-      <div style={{ marginBottom: '20px' }}>
-        <label style={{ display: 'block', fontSize: '15px', fontWeight: 700, color: 'var(--deep-navy)', marginBottom: '8px' }}>
-          {t.screen05.nameLabel}
-        </label>
-        <div style={{
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center'
-        }}>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder={t.screen05.namePlaceholder}
-            style={{
-              width: '100%',
-              height: '56px',
-              borderRadius: 'var(--radius-md)',
-              border: '2px solid var(--powder-blue)',
-              padding: '0 54px 0 16px',
-              fontSize: '18px',
-              fontWeight: 600,
-              color: 'var(--text-primary)',
-              background: 'var(--surface-white)',
-              outline: 'none'
-            }}
-          />
+        {voiceCommandEnabled && (
           <button
-            onClick={handleVoiceInputName}
-            title="बोलकर नाम बताएं (Speak Name)"
-            style={{
-              position: 'absolute',
-              right: '8px',
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              background: 'var(--powder-blue)',
-              border: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--deep-navy)',
-              cursor: 'pointer'
-            }}
+            type="button"
+            onClick={() =>
+              speakText(
+                isEn
+                  ? 'Tap one card: I am pregnant, recently delivered, or child-care support.'
+                  : 'अपनी स्थिति चुनें: मैं गर्भवती हूँ, हाल ही में प्रसव हुआ, या शिशु देखभाल सहायता।'
+              )
+            }
+            className="btn-listen"
+            style={{ minHeight: '44px', padding: '8px 14px', fontSize: '15px' }}
           >
-            <Mic size={20} />
+            <Volume2 size={18} />
+            <span>{isEn ? 'Listen' : 'सुनें'}</span>
           </button>
-        </div>
+        )}
       </div>
 
-      {/* Stage / Trimester Selection Cards */}
-      <div style={{ marginBottom: '20px' }}>
-        <label style={{ display: 'block', fontSize: '15px', fontWeight: 700, color: 'var(--deep-navy)', marginBottom: '10px' }}>
-          {t.screen05.stageLabel}
-        </label>
+      {/* Clear Heading */}
+      <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+        <h1 className="rural-heading" style={{ marginBottom: '6px' }}>
+          {isEn ? 'Choose Your Stage' : 'अपनी स्थिति चुनें'}
+        </h1>
+        <p className="rural-body" style={{ fontSize: '17px' }}>
+          {isEn ? 'Tap the picture that matches you' : 'जो आपके लिए सही हो, उस कार्ड पर टैप करें'}
+        </p>
+      </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {trimesters.map(tri => {
-            const isSelected = selectedTrimester === tri.id;
-            return (
+      {/* 3 Large Selectable Illustrated Cards */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px', flex: 1 }}>
+        {stageOptions.map((option) => {
+          const isSelected = selectedStage === option.id;
+          const IconComponent = option.icon;
+
+          return (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => handleSelect(option)}
+              style={{
+                width: '100%',
+                minHeight: '126px',
+                borderRadius: '26px',
+                padding: '16px 18px',
+                background: isSelected ? option.accentBg : '#FFFFFF',
+                border: isSelected ? `3px solid ${option.accent}` : '1.5px solid rgba(65, 111, 152, 0.16)',
+                boxShadow: isSelected
+                  ? '0 10px 26px rgba(19, 43, 66, 0.12)'
+                  : '0 4px 16px rgba(19, 43, 66, 0.05)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '16px',
+                textAlign: 'left',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              {/* Soft Culturally Relevant Illustration (Full-Bleed Matched Frame, No Inner Box Seam or Cropping) */}
               <div
-                key={tri.id}
-                onClick={() => setSelectedTrimester(tri.id)}
                 style={{
-                  padding: '16px',
-                  borderRadius: 'var(--radius-md)',
-                  background: isSelected ? 'var(--powder-blue-light)' : 'var(--surface-white)',
-                  border: isSelected ? '2px solid var(--primary-blue)' : '1px solid rgba(65, 111, 152, 0.12)',
+                  width: '108px',
+                  height: '98px',
+                  borderRadius: '20px',
+                  overflow: 'hidden',
+                  flexShrink: 0,
+                  background: option.imgBg,
+                  padding: 0,
+                  border: `2px solid ${option.borderColor}`,
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s'
+                  justifyContent: 'center'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ fontSize: '24px' }}>{tri.icon}</span>
-                  <div>
-                    <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--deep-navy)' }}>
-                      {tri.title}
-                    </div>
-                    <div style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                      {tri.weeks}
-                    </div>
-                  </div>
-                </div>
-
-                {isSelected ? (
-                  <CheckCircle2 size={22} color="var(--primary-blue)" />
-                ) : (
-                  <div style={{ width: '20px', height: '20px', borderRadius: '50%', border: '2px solid #BAC7D5' }} />
-                )}
+                <img
+                  src={option.image}
+                  alt={option.title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: option.imgFit,
+                    objectPosition: option.imgPos,
+                    display: 'block'
+                  }}
+                />
               </div>
-            );
-          })}
-        </div>
+
+              {/* Paired Icon + Large High-Contrast Label */}
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                  <IconComponent size={20} color={option.accent} style={{ flexShrink: 0 }} />
+                  <span style={{ fontSize: '20px', fontWeight: 800, color: 'var(--deep-navy)', lineHeight: 1.2 }}>
+                    {option.title}
+                  </span>
+                </div>
+                <div style={{ fontSize: '15.5px', color: 'var(--text-secondary)', fontWeight: 600, lineHeight: 1.3 }}>
+                  {option.subtitle}
+                </div>
+              </div>
+
+              {/* Large Clear Selection Indicator */}
+              <div
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  background: isSelected ? option.accent : '#FFFFFF',
+                  border: isSelected ? 'none' : '2px solid #A9BACB',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                {isSelected && <CheckCircle2 size={22} />}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
-      {/* ASHA Assisted Registration Toggle */}
-      <div 
-        onClick={() => setIsAshaAssisted(!isAshaAssisted)}
-        style={{
-          background: 'var(--soft-blush)',
-          borderRadius: 'var(--radius-md)',
-          padding: '14px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          cursor: 'pointer',
-          marginBottom: '24px'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <UserCheck size={20} color="var(--warm-rose-dark)" />
-          <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--deep-navy)' }}>
-            {t.screen05.ashaAssisted}
-          </span>
-        </div>
-        <div style={{
-          width: '22px',
-          height: '22px',
-          borderRadius: '6px',
-          background: isAshaAssisted ? 'var(--warm-rose)' : 'white',
-          border: isAshaAssisted ? 'none' : '2px solid #BAC7D5',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: 'white'
-        }}>
-          {isAshaAssisted && <CheckCircle2 size={16} />}
-        </div>
-      </div>
-
-      {/* Complete Button */}
+      {/* Single Clear Primary Action */}
       <div style={{ marginTop: 'auto' }}>
-        <button onClick={handleComplete} className="btn-primary">
-          <span>{t.screen05.btnRegister}</span>
-          <ArrowRight size={20} />
+        <button
+          type="button"
+          onClick={handleContinue}
+          className="btn-primary"
+          style={{
+            minHeight: '58px',
+            borderRadius: '22px',
+            fontSize: '19px',
+            fontWeight: 800
+          }}
+        >
+          <span>{isEn ? 'Continue' : 'आगे बढ़ें'}</span>
+          <ArrowRight size={22} />
         </button>
       </div>
     </div>

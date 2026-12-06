@@ -3,9 +3,10 @@ import { useApp } from '../context/AppContext';
 import { Volume2, Square, RotateCcw } from 'lucide-react';
 
 export const VoiceAudioBar = () => {
-  const { isSpeaking, currentSpokenText, stopAudio, replayAudio, t, currentScreen } = useApp();
+  const { isSpeaking, currentSpokenText, stopAudio, replayAudio, t, currentScreen, voiceCommandEnabled } = useApp();
 
-  if (!isSpeaking && !currentSpokenText) return null;
+  const isVoiceFlowScreen = currentScreen === 7 || currentScreen === 10;
+  if ((!voiceCommandEnabled && !isVoiceFlowScreen) || (!isSpeaking && !currentSpokenText)) return null;
 
   const hasBottomNav = ![1, 2, 3, 4, 5, 20].includes(currentScreen);
 
@@ -13,9 +14,9 @@ export const VoiceAudioBar = () => {
     <div 
       style={{
         position: 'absolute',
-        bottom: hasBottomNav ? '92px' : '20px',
+        bottom: hasBottomNav ? '116px' : '20px',
         left: '16px',
-        right: (hasBottomNav && currentScreen !== 7) ? '82px' : '16px',
+        right: '16px',
         background: 'linear-gradient(135deg, rgba(23, 54, 83, 0.96) 0%, rgba(65, 111, 152, 0.96) 100%)',
         backdropFilter: 'blur(12px)',
         borderRadius: 'var(--radius-md)',

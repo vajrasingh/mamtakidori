@@ -1,9 +1,9 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Home, FileText, User, HeartHandshake } from 'lucide-react';
+import { Home, User, Sparkles } from 'lucide-react';
 
 export const BottomNav = () => {
-  const { currentScreen, navigateTo, role, language } = useApp();
+  const { currentScreen, navigateTo, language, isSpeaking } = useApp();
 
   // Hide bottom nav on splash, language, onboarding, registration, and login OTP
   if ([1, 2, 3, 4, 5, 20].includes(currentScreen)) {
@@ -11,57 +11,65 @@ export const BottomNav = () => {
   }
 
   const isHomeActive = currentScreen === 6;
-  const isProfileActive = currentScreen === 21;
-  const isRecordsActive = [17, 9, 11].includes(currentScreen);
-  const isSupportActive = currentScreen === 16 || currentScreen === 18;
+  const isAiActive = [7, 10].includes(currentScreen);
+  const isProfileActive = [21, 17, 11].includes(currentScreen);
 
   return (
     <nav className="bottom-nav-bar" aria-label="Main Navigation">
       {/* 1. Home */}
-      <button 
+      <button
         className={`nav-tab-item ${isHomeActive ? 'is-active' : ''}`}
         onClick={() => navigateTo(6)}
       >
         <div className="nav-icon-container">
-          <Home size={22} strokeWidth={isHomeActive ? 2.5 : 2} />
+          <Home size={24} strokeWidth={isHomeActive ? 2.5 : 2} />
         </div>
         <span>{language === 'en' ? 'Home' : 'होम'}</span>
       </button>
 
-      {/* 2. Profile (in place of My Care) */}
-      <button 
+      {/* 2. Center Prominent Glowing Agentic AI (Mamta Ki Dori) — always shown in both flows */}
+      <button
+        className={`nav-tab-item ai-center-tab ${isAiActive ? 'is-active' : ''} ${isSpeaking ? 'is-speaking' : ''}`}
+        onClick={() => navigateTo(7)}
+        aria-label="Mamta AI Agentic Assistant"
+        title={language === 'en' ? 'Mamta AI' : 'ममता AI'}
+      >
+        <div className="ai-center-outer-ring">
+          <div className="ai-center-middle-ring">
+            <div className="ai-center-inner-circle">
+              <img
+                src="/assets/mamta_ai_avatar.jpg"
+                alt="Mamta AI"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center 18%',
+                  display: 'block'
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="ai-center-sparkle-badge">
+            <Sparkles size={11} color="white" strokeWidth={2.5} />
+          </div>
+        </div>
+
+        <span style={{ fontWeight: 800, marginTop: '4px', color: 'var(--deep-navy)', fontSize: '12px' }}>
+          {language === 'en' ? 'Mamta AI' : 'ममता AI'}
+        </span>
+      </button>
+
+      {/* 3. Profile (includes Health Records) */}
+      <button
         className={`nav-tab-item ${isProfileActive ? 'is-active' : ''}`}
         onClick={() => navigateTo(21)}
       >
         <div className="nav-icon-container">
-          <User size={22} strokeWidth={isProfileActive ? 2.5 : 2} />
+          <User size={24} strokeWidth={isProfileActive ? 2.5 : 2} />
         </div>
         <span>{language === 'en' ? 'Profile' : 'प्रोफ़ाइल'}</span>
-      </button>
-
-      {/* 3. Health Record */}
-      <button 
-        className={`nav-tab-item ${isRecordsActive ? 'is-active' : ''}`}
-        onClick={() => navigateTo(17)}
-      >
-        <div className="nav-icon-container">
-          <FileText size={22} strokeWidth={isRecordsActive ? 2.5 : 2} />
-        </div>
-        <span>{language === 'en' ? 'Records' : 'रिकॉर्ड्स'}</span>
-      </button>
-
-      {/* 4. Health Support & SOS (Screen 16) */}
-      <button 
-        className={`nav-tab-item ${isSupportActive ? 'is-active' : ''}`}
-        onClick={() => {
-          if (role === 'asha') navigateTo(18);
-          else navigateTo(16);
-        }}
-      >
-        <div className="nav-icon-container">
-          <HeartHandshake size={22} strokeWidth={isSupportActive ? 2.5 : 2} />
-        </div>
-        <span>{language === 'en' ? 'Support' : 'सहायता'}</span>
       </button>
     </nav>
   );

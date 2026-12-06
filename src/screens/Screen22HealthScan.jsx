@@ -10,9 +10,7 @@ import {
   FileText, 
   Volume2, 
   VolumeX, 
-  ArrowLeft, 
   RefreshCw, 
-  Sun, 
   UserCheck, 
   Eye, 
   HelpCircle,
@@ -24,7 +22,7 @@ import {
 } from 'lucide-react';
 
 export const Screen22HealthScan = () => {
-  const { navigateTo, speakText, stopAudio, isSpeaking, language, setHealthRecords } = useApp();
+  const { navigateTo, speakText, stopAudio, isSpeaking, voiceCommandEnabled, language, setHealthRecords } = useApp();
   
   // Step modes: 'guidelines' -> 'faceScan' -> 'nailsPrompt' -> 'report'
   const [scanStep, setScanStep] = useState('guidelines');
@@ -178,213 +176,186 @@ export const Screen22HealthScan = () => {
   return (
     <div className="screen-fade-in" style={{ padding: '16px 18px 36px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
       
-      {/* Top Header Navigation */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <button
-          onClick={() => {
-            stopCamera();
-            navigateTo(6);
-          }}
-          style={{
-            background: 'white',
-            border: 'none',
-            borderRadius: '50%',
-            width: '38px',
-            height: '38px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-            cursor: 'pointer'
-          }}
-        >
-          <ArrowLeft size={18} color="var(--deep-navy)" />
-        </button>
-
-        <div style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '17px', fontWeight: 800, color: 'var(--deep-navy)', margin: 0 }}>
-            {language === 'hi' ? 'AI पल्लर व स्वास्थ्य स्कैन' : 'AI Pallor & Vitals Scan'}
-          </h2>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-            rPPG & Anemia Screening
-          </div>
-        </div>
-
-        <div style={{ width: '38px' }} />
+      {/* Consistent Left-Aligned Header (TopHeader provides the Back button) */}
+      <div style={{ textAlign: 'left' }}>
+        <h1 className="rural-heading">
+          {language === 'en' ? 'AI Pallor & Vitals Scan' : 'AI पल्लर व स्वास्थ्य स्कैन'}
+        </h1>
+        <p className="rural-body" style={{ fontSize: '16.5px', marginTop: '2px' }}>
+          {language === 'en' ? 'rPPG & Anemia Screening' : 'चेहरे से बीपी, पल्स और खून की जांच'}
+        </p>
       </div>
 
       {/* ================= STEP 1: GUIDELINES ================= */}
       {scanStep === 'guidelines' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           
-          {/* Hero Banner */}
-          <div style={{
-            background: 'linear-gradient(135deg, #173653 0%, #2A5A84 100%)',
-            borderRadius: '24px',
-            padding: '18px',
-            color: 'white',
-            boxShadow: '0 8px 24px rgba(23, 54, 83, 0.2)'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.2)',
-                padding: '4px 10px',
-                borderRadius: '12px',
-                fontSize: '11px',
-                fontWeight: 800,
-                color: '#FFE2EA',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px'
-              }}>
-                <Sparkles size={12} />
-                <span>rPPG कैमरा तकनीक</span>
-              </div>
+          {/* Consistent Rural-Style Hero Banner */}
+          <div className="rural-card m-card-blue" style={{ margin: 0, padding: '18px 20px', border: '2px solid rgba(37, 118, 200, 0.25)' }}>
+            <div style={{
+              background: '#FFFFFF',
+              border: '1.5px solid var(--powder-blue)',
+              padding: '4px 12px',
+              borderRadius: '14px',
+              fontSize: '13px',
+              fontWeight: 800,
+              color: 'var(--primary-blue)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              marginBottom: '8px'
+            }}>
+              <Sparkles size={14} />
+              <span>{language === 'en' ? 'rPPG Camera Scan' : 'rPPG कैमरा तकनीक'}</span>
             </div>
 
-            <h3 style={{ fontSize: '19px', fontWeight: 800, margin: '0 0 6px', lineHeight: 1.25 }}>
-              {language === 'hi' ? 'चेहरे व आंखों से स्वास्थ्य जांचें' : 'Check Vitals via Facial rPPG'}
-            </h3>
-            <p style={{ fontSize: '12.5px', color: 'rgba(255, 255, 255, 0.85)', margin: 0, lineHeight: 1.4 }}>
-              {language === 'hi' 
-                ? 'कैमरा आंखों और त्वचा के रक्त प्रवाह से बीपी, पल्स और खून की कमी (पीलापन) का त्वरित अनुमान लगाता है।' 
-                : 'Measures blood volume pulse, heart rate, and pallor through micro-facial capillary reflections.'}
+            <h2 className="rural-subheading" style={{ fontSize: '20px', marginBottom: '6px' }}>
+              {language === 'en' ? 'Check Vitals via Facial rPPG' : 'चेहरे व आंखों से स्वास्थ्य जांचें'}
+            </h2>
+            <p className="rural-body" style={{ fontSize: '15.5px' }}>
+              {language === 'en'
+                ? 'Measures blood volume pulse, heart rate, and pallor through gentle camera scanning.'
+                : 'कैमरा आंखों और त्वचा की रोशनी से बीपी, पल्स और खून की कमी (पीलापन) का त्वरित अनुमान लगाता है।'}
             </p>
           </div>
 
-          {/* Visual Scan Guide Illustration (Added above instructions) */}
-          <div style={{
-            borderRadius: '22px',
-            overflow: 'hidden',
-            boxShadow: '0 8px 24px rgba(65, 111, 152, 0.12)',
-            background: 'white',
-            border: '2px solid white'
-          }}>
-            <img 
-              src="/assets/ai_pallor_scan_guide.jpg" 
-              alt="AI Pallor and Vitals Facial Scan Guide"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                maxHeight: '190px',
-                objectFit: 'cover'
-              }}
-            />
+          {/* Visual Scan Guide Illustration */}
+          <div className="rural-card" style={{ margin: 0, padding: 0, overflow: 'hidden' }}>
+            <div style={{ width: '100%', aspectRatio: '16 / 9', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <img 
+                src="/assets/ai_pallor_scan_guide.jpg" 
+                alt="AI Pallor and Vitals Facial Scan Guide"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'block',
+                  objectFit: 'contain'
+                }}
+              />
+            </div>
             <div style={{
-              padding: '10px 14px',
-              background: '#F8FAFC',
+              padding: '12px 16px',
+              background: '#F4F9FE',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              fontSize: '11.5px',
+              fontSize: '13.5px',
               color: 'var(--deep-navy)',
               fontWeight: 700
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: 'var(--color-success)' }} />
-                <span>{language === 'hi' ? 'स्मार्टफोन कैमरा आधारित बायो-ऑप्टिकल स्कैनिंग' : 'Smartphone camera bio-optical scanning'}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                <span style={{ display: 'inline-block', width: '9px', height: '9px', borderRadius: '50%', background: 'var(--color-success)' }} />
+                <span>{language === 'en' ? 'Smartphone camera bio-optical scan' : 'स्मार्टफोन कैमरा आधारित स्वास्थ्य स्कैन'}</span>
               </div>
               <span style={{ color: 'var(--primary-blue)', fontWeight: 800 }}>rPPG AI</span>
             </div>
           </div>
 
-          {/* Essential Rules / Guidelines Card */}
-          <div style={{
-            background: 'white',
-            borderRadius: '22px',
-            padding: '16px 18px',
-            boxShadow: '0 6px 20px rgba(65, 111, 152, 0.08)'
-          }}>
-            <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--deep-navy)', marginBottom: '12px' }}>
-              📋 {language === 'hi' ? 'स्कैन से पहले जरूरी नियम' : 'Scan Rules for Accurate Results'}
-            </div>
+          {/* Essential Scan Rules with Proper Visual Illustrations */}
+          <div className="rural-card" style={{ margin: 0, padding: '18px 20px' }}>
+            <h3 className="rural-subheading" style={{ fontSize: '19px', marginBottom: '14px' }}>
+              {language === 'en' ? 'Scan Rules for Accurate Results' : 'सही जांच के लिए 3 आसान नियम'}
+            </h3>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: '#FEF3C7',
-                  color: '#D97706',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <Sun size={20} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {/* Rule 1: Proper Natural Lighting */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', background: '#FFF9EC', borderRadius: '18px', padding: '12px', border: '1.5px solid rgba(201, 106, 0, 0.2)' }}>
+                <div style={{ width: '82px', height: '82px', borderRadius: '16px', overflow: 'hidden', background: '#FFFFFF', flexShrink: 0, border: '1.5px solid #FDE68A' }}>
+                  <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Proper Natural Lighting">
+                    <rect width="100" height="100" fill="#FFFBEB" />
+                    {/* Sun & Warm Natural Light Rays */}
+                    <circle cx="22" cy="22" r="11" fill="#F59E0B" />
+                    <path d="M22 5 V9 M22 35 V39 M5 22 H9 M35 22 H39 M10 10 L13 13 M31 31 L34 34 M34 10 L31 13" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" />
+                    <path d="M32 30 L52 46" stroke="#FBBF24" strokeWidth="3" strokeDasharray="3 3" strokeLinecap="round" />
+                    {/* Smiling Rural Mother Evenly Lit */}
+                    <circle cx="62" cy="54" r="18" fill="#F4C7A3" />
+                    <path d="M44 52 C44 33 80 33 80 52 C74 42 50 42 44 52 Z" fill="#1F2937" />
+                    <circle cx="62" cy="51" r="2" fill="#DC2626" />
+                    <circle cx="56" cy="55" r="1.8" fill="#1F2937" />
+                    <circle cx="68" cy="55" r="1.8" fill="#1F2937" />
+                    <path d="M57 62 Q62 66 67 62" fill="none" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M42 94 C42 76 82 76 82 94 Z" fill="#F06292" />
+                  </svg>
                 </div>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--deep-navy)' }}>
-                    {language === 'hi' ? '1. पर्याप्त व साफ रोशनी' : '1. Proper Natural Lighting'}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '16.5px', fontWeight: 800, color: 'var(--deep-navy)', lineHeight: 1.25 }}>
+                    {language === 'en' ? '1. Proper Natural Lighting' : '1. पर्याप्त प्राकृतिक रोशनी'}
                   </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                    {language === 'hi' ? 'चेहरे पर सीधी रोशनी हो, कोई परछाई या अंधेरा न हो।' : 'Ensure bright, even light with no dark shadows.'}
+                  <div style={{ fontSize: '14.5px', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '3px', lineHeight: 1.35 }}>
+                    {language === 'en' ? 'Face bright natural daylight with no dark shadows.' : 'चेहरे पर सीधी और साफ रोशनी हो, अंधेरा या परछाई न हो।'}
                   </div>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: '#E0F2FE',
-                  color: 'var(--primary-blue)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <UserCheck size={20} />
+              {/* Rule 2: Face Front & Eyes Visible */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', background: '#EFF7FF', borderRadius: '18px', padding: '12px', border: '1.5px solid rgba(37, 118, 200, 0.22)' }}>
+                <div style={{ width: '82px', height: '82px', borderRadius: '16px', overflow: 'hidden', background: '#FFFFFF', flexShrink: 0, border: '1.5px solid var(--powder-blue)' }}>
+                  <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Face Front and Eyes Visible">
+                    <rect width="100" height="100" fill="#F0F7FF" />
+                    {/* Face Alignment Corner Brackets */}
+                    <path d="M16 28 V16 H28 M72 16 H84 V28 M16 72 V84 H28 M72 84 H84 V72" fill="none" stroke="#2576C8" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+                    {/* Centered Front-Facing Mother with Clear Open Eyes */}
+                    <circle cx="50" cy="48" r="19" fill="#F4C7A3" />
+                    <path d="M31 46 C31 26 69 26 69 46 C63 35 37 35 31 46 Z" fill="#1F2937" />
+                    <circle cx="50" cy="43" r="2.2" fill="#DC2626" />
+                    {/* Clear Visible Open Eyes */}
+                    <ellipse cx="43" cy="49" rx="3.4" ry="2.4" fill="#FFFFFF" />
+                    <circle cx="43" cy="49" r="1.6" fill="#153A5E" />
+                    <ellipse cx="57" cy="49" rx="3.4" ry="2.4" fill="#FFFFFF" />
+                    <circle cx="57" cy="49" r="1.6" fill="#153A5E" />
+                    <path d="M44 58 Q50 62 56 58" fill="none" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M29 90 C29 72 71 72 71 90 Z" fill="#2576C8" />
+                  </svg>
                 </div>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--deep-navy)' }}>
-                    {language === 'hi' ? '2. सीधा चेहरा व आंखें खुली रखें' : '2. Face Front & Eyes Visible'}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '16.5px', fontWeight: 800, color: 'var(--deep-navy)', lineHeight: 1.25 }}>
+                    {language === 'en' ? '2. Face Front & Eyes Visible' : '2. सीधा चेहरा व आंखें स्पष्ट'}
                   </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                    {language === 'hi' ? 'कैमरे के बिल्कुल सामने देखें, चश्मा उतार लें।' : 'Look straight into lens at eye level; remove glasses.'}
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '12px',
-                  background: '#F1F5F9',
-                  color: 'var(--deep-navy)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  <CheckCircle2 size={20} />
-                </div>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--deep-navy)' }}>
-                    {language === 'hi' ? '3. सादी पृष्ठभूमि व 5 सेकंड स्थिरता' : '3. Plain Background & Hold Still'}
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                    {language === 'hi' ? 'पीछे सादी दीवार हो और स्कैन होते समय सिर न हिलाएं।' : 'Keep plain background, no movement for 5 seconds.'}
+                  <div style={{ fontSize: '14.5px', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '3px', lineHeight: 1.35 }}>
+                    {language === 'en' ? 'Look straight at camera with eyes clearly open; remove glasses.' : 'कैमरे की तरफ सीधा देखें, आंखें खुली रखें और चश्मा उतार लें।'}
                   </div>
                 </div>
               </div>
 
+              {/* Rule 3: Plain Background & Hold Still */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', background: '#EEFCF4', borderRadius: '18px', padding: '12px', border: '1.5px solid rgba(21, 153, 87, 0.24)' }}>
+                <div style={{ width: '82px', height: '82px', borderRadius: '16px', overflow: 'hidden', background: '#FFFFFF', flexShrink: 0, border: '1.5px solid #A7F3D0' }}>
+                  <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Plain Background">
+                    {/* Clean Plain Wall Background */}
+                    <rect width="100" height="100" fill="#F8FAFC" />
+                    <rect x="8" y="8" width="84" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="4 3" />
+                    {/* Calm Centered Silhouette against Plain Wall */}
+                    <circle cx="48" cy="46" r="16" fill="#F4C7A3" />
+                    <path d="M32 44 C32 28 64 28 64 44 C59 35 37 35 32 44 Z" fill="#1F2937" />
+                    <circle cx="48" cy="42" r="1.8" fill="#DC2626" />
+                    <path d="M43 54 Q48 58 53 54" fill="none" stroke="#9A3412" strokeWidth="2" strokeLinecap="round" />
+                    <path d="M30 88 C30 70 66 70 66 88 Z" fill="#159957" />
+                    {/* Verified Clean Backdrop Check Badge */}
+                    <circle cx="77" cy="24" r="11" fill="#159957" />
+                    <path d="M72 24 L75.5 27.5 L82.5 20.5" fill="none" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '16.5px', fontWeight: 800, color: 'var(--deep-navy)', lineHeight: 1.25 }}>
+                    {language === 'en' ? '3. Plain Background & Hold Still' : '3. सादा बैकग्राउंड व स्थिर रहें'}
+                  </div>
+                  <div style={{ fontSize: '14.5px', color: 'var(--text-secondary)', fontWeight: 600, marginTop: '3px', lineHeight: 1.35 }}>
+                    {language === 'en' ? 'Sit in front of a plain wall and hold still for 5 seconds.' : 'पीछे सादी दीवार हो और स्कैन के समय 5 सेकंड सिर न हिलाएं।'}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Action CTA */}
+          {/* Action CTA (Single crisp Camera icon — no duplicate camera emoji) */}
           <button
+            type="button"
             onClick={handleStartScan}
             className="btn-primary"
-            style={{ minHeight: '50px', fontSize: '16px', borderRadius: '24px', boxShadow: '0 6px 20px rgba(65, 111, 152, 0.28)' }}
+            style={{ minHeight: '56px', fontSize: '18px', borderRadius: '22px' }}
           >
-            <Camera size={20} />
-            <span>{language === 'hi' ? '📷 कैमरा खोलें व स्कैन शुरू करें' : '📷 Open Camera & Start Scan'}</span>
+            <Camera size={22} />
+            <span>{language === 'en' ? 'Open Camera & Start Scan' : 'कैमरा खोलें व स्कैन शुरू करें'}</span>
           </button>
         </div>
       )}
@@ -626,25 +597,27 @@ export const Screen22HealthScan = () => {
                 <span>{language === 'hi' ? 'हल्का पीलापन (परामर्श देय)' : 'Mild Pallor Detected'}</span>
               </div>
 
-              <button
-                onClick={handleListenReport}
-                style={{
-                  background: isSpeakingReport ? 'var(--warm-rose)' : 'var(--powder-blue)',
-                  border: 'none',
-                  borderRadius: '20px',
-                  padding: '5px 12px',
-                  color: isSpeakingReport ? 'white' : 'var(--primary-blue)',
-                  fontSize: '11.5px',
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  cursor: 'pointer'
-                }}
-              >
-                {isSpeakingReport ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                <span>{isSpeakingReport ? (language === 'en' ? 'Stop' : 'रोकें') : (language === 'en' ? 'Listen' : 'रिपोर्ट सुनें')}</span>
-              </button>
+              {voiceCommandEnabled && (
+                <button
+                  onClick={handleListenReport}
+                  style={{
+                    background: isSpeakingReport ? 'var(--warm-rose)' : 'var(--powder-blue)',
+                    border: 'none',
+                    borderRadius: '20px',
+                    padding: '5px 12px',
+                    color: isSpeakingReport ? 'white' : 'var(--primary-blue)',
+                    fontSize: '11.5px',
+                    fontWeight: 800,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {isSpeakingReport ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                  <span>{isSpeakingReport ? (language === 'en' ? 'Stop' : 'रोकें') : (language === 'en' ? 'Listen' : 'रिपोर्ट सुनें')}</span>
+                </button>
+              )}
             </div>
 
             <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--deep-navy)', margin: '0 0 4px' }}>

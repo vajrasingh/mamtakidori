@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { Volume2, ArrowRight, ChevronRight, Smartphone } from 'lucide-react';
 
 export const Screen03Onboarding = () => {
-  const { navigateTo, speakText, t, language } = useApp();
+  const { navigateTo, speakText, voiceCommandEnabled, t, language } = useApp();
   const [activeSlide, setActiveSlide] = useState(0);
 
   const slides = [
@@ -97,14 +97,16 @@ export const Screen03Onboarding = () => {
           />
         </div>
 
-        <button
-          onClick={() => speakText(currentSlide.audio)}
-          className="btn-listen"
-          style={{ marginBottom: '16px' }}
-        >
-          <Volume2 size={16} />
-          <span>{t.app.listen}</span>
-        </button>
+        {voiceCommandEnabled && (
+          <button
+            onClick={() => speakText(currentSlide.audio)}
+            className="btn-listen"
+            style={{ marginBottom: '16px' }}
+          >
+            <Volume2 size={16} />
+            <span>{t.app.listen}</span>
+          </button>
+        )}
 
         <h2 style={{
           fontSize: '24px',

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 export const Screen15CareTimeline = () => {
-  const { speakText, t, language, navigateTo } = useApp();
+  const { speakText, voiceCommandEnabled, t, language, navigateTo } = useApp();
   const [expandedPhase, setExpandedPhase] = useState(1);
 
   const timelinePhases = [
@@ -193,18 +193,21 @@ export const Screen15CareTimeline = () => {
                       </p>
                     </div>
 
+                    {(voiceCommandEnabled || isCurrent) && (
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          speakText(phase.spoken);
-                        }}
-                        className="btn-listen"
-                        style={{ padding: '6px 12px', fontSize: '13px' }}
-                      >
-                        <Volume2 size={14} />
-                        <span>{t.app.listen}</span>
-                      </button>
+                      {voiceCommandEnabled && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            speakText(phase.spoken);
+                          }}
+                          className="btn-listen"
+                          style={{ padding: '6px 12px', fontSize: '13px' }}
+                        >
+                          <Volume2 size={14} />
+                          <span>{t.app.listen}</span>
+                        </button>
+                      )}
 
                       {isCurrent && (
                         <button
@@ -220,6 +223,7 @@ export const Screen15CareTimeline = () => {
                         </button>
                       )}
                     </div>
+                    )}
                   </div>
                 )}
               </div>

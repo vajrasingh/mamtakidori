@@ -3,8 +3,10 @@ import { useApp } from './context/AppContext';
 import { TopHeader } from './components/TopHeader';
 import { BottomNav } from './components/BottomNav';
 import { VoiceAudioBar } from './components/VoiceAudioBar';
-import { MamtaFloatingButton } from './components/MamtaFloatingButton';
 import { QuickScreenJumper } from './components/QuickScreenJumper';
+import { FeedbackToast } from './components/FeedbackToast';
+import { ShareConsentModal } from './components/ShareConsentModal';
+import { AshaReplyNotification } from './components/AshaReplyNotification';
 
 // All 18 Screens
 import { Screen01Splash } from './screens/Screen01Splash';
@@ -85,8 +87,8 @@ export function AppContent() {
           </div>
         </div>
 
-        {/* Persistent Top Header (screens 4 to 19, excluding 20 which has dedicated back navigation) */}
-        {currentScreen > 3 && currentScreen !== 20 && <TopHeader />}
+        {/* Persistent Top Header (screens 6+, excluding 20 login and 5 simple onboarding) */}
+        {currentScreen > 5 && currentScreen !== 20 && <TopHeader />}
 
         {/* Scrollable Main Screen Canvas */}
         <div className={`screen-scroll-container ${[1, 2, 3, 4, 5, 20].includes(currentScreen) ? 'has-no-bottom-nav' : ''}`}>
@@ -96,10 +98,7 @@ export function AppContent() {
         {/* Spoken Voice Floating Player Bar */}
         <VoiceAudioBar />
 
-        {/* Talk to Mamta Floating Action Button (FAB) on right side above bottom nav */}
-        <MamtaFloatingButton />
-
-        {/* Bottom Persistent 4-Destination Navigation */}
+        {/* Bottom Persistent Navigation with Center Glowing Agentic AI */}
         <BottomNav />
 
         {/* Drawer for Jumping between All Screens */}
@@ -107,6 +106,15 @@ export function AppContent() {
 
         {/* Regional Dialects Selection Modal */}
         <RegionalLanguageModal />
+
+        {/* Live Notification Banner when ASHA Didi Replies to Mother's Voice Note */}
+        <AshaReplyNotification />
+
+        {/* Clear Action Feedback Toast */}
+        <FeedbackToast />
+
+        {/* Explicit Consent Dialog Before Sharing Personal Health Info */}
+        <ShareConsentModal />
       </main>
     </div>
   );
